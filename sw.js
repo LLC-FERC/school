@@ -1,4 +1,4 @@
-const V='ferc-school-06e3d33193',CORE=["./", "app-06e3d33193.enc", "manifest.json", "logo.png", "icon-192.png"];
+const V='ferc-school-2cd676e4f6',CORE=["./", "app-2cd676e4f6.enc", "manifest.json", "logo.png", "icon-192.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ferc-school-')&&x!==V&&x!=='ferc-school-media').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('version.json'))return;
